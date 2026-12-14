@@ -1,0 +1,218 @@
+:root {
+  --maroon-dark: #531b24;
+  --maroon: #6a2931;
+  --taupe: #c6b7a2;
+  --sand: #e7d8c3;
+  --cream: #f3ece2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--maroon-dark);
+  color: var(--cream);
+  min-height: 100vh;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--maroon-dark), var(--maroon));
+}
+
+/* dekorasi bulat melayang */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  animation: float 9s ease-in-out infinite;
+}
+.blob-1 {
+  width: 320px;
+  height: 320px;
+  background: var(--taupe);
+  top: -80px;
+  left: -80px;
+}
+.blob-2 {
+  width: 280px;
+  height: 280px;
+  background: var(--sand);
+  bottom: -90px;
+  right: -70px;
+  animation-delay: -4s;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  padding: 36px 24px 24px;
+  border-radius: 28px;
+  background: rgba(243, 236, 226, 0.08);
+  border: 1px solid rgba(231, 216, 195, 0.25);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  animation: rise 0.7s ease both;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--maroon-dark);
+  background: linear-gradient(135deg, var(--cream), var(--taupe));
+  box-shadow: 0 0 0 5px rgba(231, 216, 195, 0.3);
+  animation: pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+  transition: transform 0.4s ease;
+}
+.avatar:hover {
+  transform: rotate(8deg) scale(1.06);
+}
+
+.name {
+  font-size: 1.6rem;
+  color: var(--cream);
+}
+
+.bio {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  color: var(--taupe);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.link-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--maroon-dark);
+  background: var(--cream);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  animation: slideUp 0.6s ease forwards;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+.link-card:hover {
+  transform: translateY(-4px) scale(1.03);
+  background: var(--sand);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+.link-card:active {
+  transform: scale(0.98);
+}
+
+.link-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--cream);
+  background: var(--maroon);
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+.link-card:hover .link-icon {
+  transform: rotate(-10deg) scale(1.1);
+}
+.icon {
+  width: 20px;
+  height: 20px;
+}
+
+.link-label {
+  flex: 1;
+  text-align: left;
+  font-weight: 600;
+}
+
+.link-arrow {
+  color: var(--maroon);
+  transition: transform 0.25s ease;
+}
+.link-card:hover .link-arrow {
+  transform: translateX(5px);
+}
+
+.footer {
+  margin-top: 26px;
+  font-size: 0.78rem;
+  color: var(--taupe);
+}
+
+/* animasi */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(30px, 25px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
